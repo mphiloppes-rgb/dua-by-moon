@@ -1,5 +1,6 @@
 import { Search, X, Mic } from "lucide-react";
 import { useRef, useState, useCallback, useEffect } from "react";
+import { motion } from "framer-motion";
 
 interface SearchBarProps {
   value: string;
@@ -13,6 +14,7 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<unknown>(null);
   const [speechSupported, setSpeechSupported] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,6 +48,7 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
   }, [onChange, onSubmit]);
 
   const stopListening = useCallback(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (recognitionRef.current as any)?.stop();
     setIsListening(false);
   }, []);
@@ -58,14 +61,22 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
       }}
       className="relative"
     >
-      <div className="relative flex items-center">
+      <motion.div
+        animate={focused ? { scale: 1.02 } : { scale: 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        className={`relative flex items-center rounded-2xl glass-strong shadow-card transition-all duration-500 ${
+          focused ? "shadow-glow ring-2 ring-primary/20" : ""
+        }`}
+      >
         <input
           ref={inputRef}
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="ابحث عن دواء بالاسم..."
-          className="w-full rounded-2xl glass-strong py-4 pe-14 ps-28 text-base font-medium text-foreground placeholder:text-muted-foreground shadow-card transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          placeholder="ابحث عن دواء، مادة فعالة، أو عرض..."
+          className="w-full bg-transparent rounded-2xl py-4 pe-14 ps-28 text-base font-medium text-foreground placeholder:text-muted-foreground/60 transition-all focus:outline-none"
           dir="rtl"
         />
         {value && (
@@ -75,7 +86,7 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
               onChange("");
               inputRef.current?.focus();
             }}
-            className="absolute start-20 rounded-lg p-1.5 text-muted-foreground hover:text-foreground"
+            className="absolute start-20 rounded-lg p-1.5 text-muted-foreground hover:text-foreground transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -83,35 +94,41 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
 
         {/* Voice button */}
         {speechSupported && (
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.85 }}
             onClick={isListening ? stopListening : startListening}
-            className={`absolute start-12 flex h-9 w-9 items-center justify-center rounded-xl transition-all ${
+            className={`absolute start-12 flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${
               isListening
                 ? "bg-destructive text-destructive-foreground voice-recording"
                 : "text-muted-foreground hover:text-primary hover:bg-primary/10"
             }`}
           >
             <Mic className="h-4 w-4" />
-          </button>
+          </motion.button>
         )}
 
-        <button
+        <motion.button
           type="submit"
           disabled={!value.trim() || loading}
-          className="absolute start-2 flex h-10 w-10 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-medical transition-all hover:opacity-90 disabled:opacity-40"
+          whileTap={{ scale: 0.9 }}
+          className="absolute start-2 flex h-10 w-10 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-medical transition-all duration-300 hover:opacity-90 disabled:opacity-40"
         >
           {loading ? (
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
           ) : (
             <Search className="h-5 w-5" />
           )}
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
       {isListening && (
-        <p className="mt-2 text-center text-sm font-semibold text-destructive animate-pulse">
-          🎤 جاري الاستماع...
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-3 text-center text-sm font-semibold text-destructive"
+        >
+          <span className="animate-pulse">🎤 جاري الاستماع...</span>
+        </motion.p>
       )}
     </form>
   );
