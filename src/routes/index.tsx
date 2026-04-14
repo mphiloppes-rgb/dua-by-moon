@@ -5,14 +5,14 @@ import { SearchBar } from "@/components/SearchBar";
 import { DrugCard } from "@/components/DrugCard";
 import { useFavorites } from "@/hooks/use-favorites";
 import { motion } from "framer-motion";
-import { Pill, Search } from "lucide-react";
+import { Search, Phone, Code } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "دوا - مساعدك الطبي الذكي" },
+      { title: "معلومات الدواء - دليلك الشامل للبحث عن الأدوية" },
       { name: "description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
-      { property: "og:title", content: "دوا - مساعدك الطبي الذكي" },
+      { property: "og:title", content: "معلومات الدواء - دليلك الشامل للبحث عن الأدوية" },
       { property: "og:description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
     ],
   }),
@@ -44,12 +44,16 @@ function HomePage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center"
         >
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl gradient-primary shadow-glow">
-            <Pill className="h-10 w-10 text-primary-foreground" />
+          <div className="mx-auto mb-5 animate-float">
+            <img
+              src="/logo.png"
+              alt="معلومات الدواء"
+              className="mx-auto h-28 w-28 object-contain drop-shadow-lg"
+            />
           </div>
-          <h1 className="text-3xl font-extrabold text-gradient">دوا</h1>
+          <h1 className="text-3xl font-black text-gradient">معلومات الدواء</h1>
           <p className="mt-2 text-base font-medium text-muted-foreground">
-            مساعدك الطبي الذكي للبحث عن الأدوية والبدائل
+            دليلك الشامل للبحث عن الأدوية، التركيب، الاستخدام، والبدائل
           </p>
         </motion.div>
       )}
@@ -113,6 +117,45 @@ function HomePage() {
           </p>
         </motion.div>
       )}
+
+      {/* Promo Banner */}
+      {!searched && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-10 rounded-3xl gradient-promo p-6 text-white shadow-premium"
+        >
+          <div className="flex items-center gap-3 mb-3">
+            <Code className="h-6 w-6" />
+            <h2 className="text-lg font-bold">لو عايز أي فكرة برمجية تساعدك</h2>
+          </div>
+          <p className="text-sm text-white/80 leading-relaxed mb-4">
+            إذا كان موقع أو تطبيق أو برنامج، تواصل معي وهنفذهالك باحترافية
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="tel:01205669854"
+              className="flex items-center gap-2 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-2.5 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
+            >
+              <Phone className="h-4 w-4" />
+              01205669854
+            </a>
+            <a
+              href="tel:01008317208"
+              className="flex items-center gap-2 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-2.5 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
+            >
+              <Phone className="h-4 w-4" />
+              01008317208
+            </a>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Footer */}
+      <p className="mt-8 text-center text-xs font-medium text-muted-foreground/50">
+        تم الصنع والتطوير بواسطة مينا فيلبس
+      </p>
     </div>
   );
 }
