@@ -46,7 +46,7 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
   }, [onChange, onSubmit]);
 
   const stopListening = useCallback(() => {
-    recognitionRef.current?.stop();
+    (recognitionRef.current as any)?.stop();
     setIsListening(false);
   }, []);
 
