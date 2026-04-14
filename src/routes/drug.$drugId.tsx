@@ -18,10 +18,10 @@ export const Route = createFileRoute("/drug/$drugId")({
     price: search.price as string | undefined,
     image: search.image as string | undefined,
   }),
-  head: ({ search }) => ({
+  head: () => ({
     meta: [
-      { title: `${(search as DrugSearch).name || "تفاصيل الدواء"} - دوا` },
-      { name: "description", content: `معلومات وسعر ${(search as DrugSearch).name || "الدواء"}` },
+      { title: "تفاصيل الدواء - دوا" },
+      { name: "description", content: "معلومات وسعر الدواء" },
     ],
   }),
 });
