@@ -44,10 +44,10 @@ function HomePage() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center"
         >
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl gradient-primary shadow-medical">
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl gradient-primary shadow-glow">
             <Pill className="h-10 w-10 text-primary-foreground" />
           </div>
-          <h1 className="text-3xl font-extrabold text-foreground">دوا</h1>
+          <h1 className="text-3xl font-extrabold text-gradient">دوا</h1>
           <p className="mt-2 text-base font-medium text-muted-foreground">
             مساعدك الطبي الذكي للبحث عن الأدوية والبدائل
           </p>
@@ -68,12 +68,12 @@ function HomePage() {
       {loading && (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="animate-pulse rounded-2xl bg-card p-4 shadow-card">
+            <div key={i} className="animate-pulse rounded-2xl glass p-4 shadow-card">
               <div className="flex gap-4">
-                <div className="h-20 w-20 rounded-xl bg-secondary" />
+                <div className="h-20 w-20 rounded-xl bg-secondary/50" />
                 <div className="flex flex-1 flex-col justify-center gap-2">
-                  <div className="h-4 w-3/4 rounded bg-secondary" />
-                  <div className="h-5 w-1/3 rounded bg-secondary" />
+                  <div className="h-4 w-3/4 rounded bg-secondary/50" />
+                  <div className="h-5 w-1/3 rounded bg-secondary/50" />
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
+import { SplashScreen } from "@/components/SplashScreen";
 
 import appCss from "../styles.css?url";
 
@@ -7,7 +8,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h1 className="text-7xl font-bold text-gradient">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">
           الصفحة غير موجودة
         </h2>
@@ -34,11 +35,11 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "دوا - مساعدك الطبي الذكي" },
       { name: "description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
-      { name: "author", content: "MOELSHAFEY" },
+      { name: "author", content: "Mina Philips" },
       { property: "og:title", content: "دوا - مساعدك الطبي الذكي" },
       { property: "og:description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
       { property: "og:type", content: "website" },
-      { name: "theme-color", content: "#1E40AF" },
+      { name: "theme-color", content: "#6D28D9" },
     ],
     links: [
       {
@@ -72,7 +73,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
+      <SplashScreen />
       <Header />
       <main className="pb-8">
         <Outlet />
