@@ -1,7 +1,8 @@
 import type { Drug } from "@/lib/api";
-import { Heart } from "lucide-react";
+import { Heart, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { shareDrug } from "@/lib/share";
 
 interface DrugCardProps {
   drug: Drug;
@@ -21,11 +22,11 @@ export function DrugCard({ drug, index = 0, isFavorite, onToggleFavorite }: Drug
         to="/drug/$drugId"
         params={{ drugId: drug.id }}
         search={{ name: drug.name, price: drug.price, image: drug.image }}
-        className="group block rounded-2xl bg-card p-4 shadow-card transition-all hover:shadow-medical hover:-translate-y-0.5"
+        className="group block rounded-2xl glass p-4 shadow-card transition-all hover:shadow-medical hover:-translate-y-0.5"
       >
         <div className="flex gap-4">
           {/* Drug image */}
-          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-secondary">
+          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-secondary/50">
             {drug.image && drug.image.includes("http") ? (
               <img
                 src={drug.image}
@@ -45,28 +46,40 @@ export function DrugCard({ drug, index = 0, isFavorite, onToggleFavorite }: Drug
             <h3 className="text-base font-bold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
               {drug.name}
             </h3>
-            <p className="text-lg font-extrabold text-primary">
-              {drug.price} <span className="text-xs font-semibold text-muted-foreground">جنيه</span>
+            <p className="text-lg font-extrabold text-gradient">
+              {drug.price} <span className="text-xs font-semibold text-muted-foreground" style={{ WebkitTextFillColor: "unset" }}>جنيه</span>
             </p>
           </div>
 
-          {/* Favorite button */}
-          {onToggleFavorite && (
+          {/* Actions */}
+          <div className="flex flex-col gap-1 self-start">
+            {onToggleFavorite && (
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onToggleFavorite();
+                }}
+                className="rounded-xl p-2 transition-colors hover:bg-secondary/50"
+              >
+                <Heart
+                  className={`h-5 w-5 transition-colors ${
+                    isFavorite ? "fill-destructive text-destructive" : "text-muted-foreground"
+                  }`}
+                />
+              </button>
+            )}
             <button
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                onToggleFavorite();
+                shareDrug(drug);
               }}
-              className="self-start rounded-xl p-2 transition-colors hover:bg-secondary"
+              className="rounded-xl p-2 transition-colors hover:bg-secondary/50 text-muted-foreground hover:text-primary"
             >
-              <Heart
-                className={`h-5 w-5 transition-colors ${
-                  isFavorite ? "fill-destructive text-destructive" : "text-muted-foreground"
-                }`}
-              />
+              <Share2 className="h-4 w-4" />
             </button>
-          )}
+          </div>
         </div>
       </Link>
     </motion.div>

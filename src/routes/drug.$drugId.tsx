@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { getDrugInfo } from "@/lib/api";
 import { useFavorites } from "@/hooks/use-favorites";
+import { shareDrug } from "@/lib/share";
 import { motion } from "framer-motion";
-import { Heart, ArrowRight, Pill, Loader2 } from "lucide-react";
+import { Heart, ArrowRight, Pill, Loader2, Share2 } from "lucide-react";
 
 type DrugSearch = {
   name?: string;
@@ -49,7 +50,6 @@ function DrugDetailsPage() {
     });
   }, [drugId]);
 
-  // Strip HTML from info
   const cleanInfo = info
     .replace(/<style[^>]*>.*?<\/style>/gis, "")
     .replace(/<script[^>]*>.*?<\/script>/gis, "")
@@ -63,19 +63,17 @@ function DrugDetailsPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
-      {/* Back button */}
       <button
         onClick={() => window.history.back()}
-        className="mb-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        className="mb-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground"
       >
         <ArrowRight className="h-4 w-4" />
         رجوع
       </button>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        {/* Drug image */}
-        <div className="overflow-hidden rounded-3xl bg-card shadow-card">
-          <div className="relative aspect-[4/3] bg-secondary">
+        <div className="overflow-hidden rounded-3xl glass-strong shadow-card">
+          <div className="relative aspect-[4/3] bg-secondary/30">
             {drug.image && drug.image.includes("http") ? (
               <img
                 src={drug.image}
@@ -89,35 +87,39 @@ function DrugDetailsPage() {
             )}
           </div>
 
-          {/* Header info */}
           <div className="p-5">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h1 className="text-xl font-extrabold text-foreground">{drug.name}</h1>
-                <p className="mt-2 text-2xl font-black text-primary">
-                  {drug.price} <span className="text-sm font-semibold text-muted-foreground">جنيه</span>
+                <p className="mt-2 text-2xl font-black text-gradient">
+                  {drug.price} <span className="text-sm font-semibold text-muted-foreground" style={{ WebkitTextFillColor: "unset" }}>جنيه</span>
                 </p>
               </div>
-              <button
-                onClick={() => toggleFavorite(drug)}
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all ${
-                  fav
-                    ? "bg-destructive/10"
-                    : "bg-secondary hover:bg-secondary/80"
-                }`}
-              >
-                <Heart
-                  className={`h-6 w-6 transition-colors ${
-                    fav ? "fill-destructive text-destructive" : "text-muted-foreground"
+              <div className="flex gap-2">
+                <button
+                  onClick={() => shareDrug(drug)}
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl glass transition-all hover:bg-primary/10"
+                >
+                  <Share2 className="h-5 w-5 text-primary" />
+                </button>
+                <button
+                  onClick={() => toggleFavorite(drug)}
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all ${
+                    fav ? "bg-destructive/10" : "glass hover:bg-secondary/50"
                   }`}
-                />
-              </button>
+                >
+                  <Heart
+                    className={`h-6 w-6 transition-colors ${
+                      fav ? "fill-destructive text-destructive" : "text-muted-foreground"
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Drug info */}
-        <div className="mt-4 rounded-3xl bg-card p-5 shadow-card">
+        <div className="mt-4 rounded-3xl glass-strong p-5 shadow-card">
           <h2 className="mb-3 text-lg font-bold text-foreground">معلومات الدواء</h2>
           {loading ? (
             <div className="flex items-center justify-center py-8">
