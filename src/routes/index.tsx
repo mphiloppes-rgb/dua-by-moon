@@ -19,6 +19,19 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const stagger = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+};
+
 function HomePage() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Drug[]>([]);
@@ -40,56 +53,81 @@ function HomePage() {
       {/* Hero section */}
       {!searched && (
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center"
+          variants={stagger}
+          initial="hidden"
+          animate="show"
+          className="mb-10 text-center"
         >
-          <div className="mx-auto mb-5 animate-float">
-            <img
-              src="/logo.png"
-              alt="معلومات الدواء"
-              className="mx-auto h-28 w-28 object-contain drop-shadow-lg"
-            />
-          </div>
-          <h1 className="text-3xl font-black text-gradient">معلومات الدواء</h1>
-          <p className="mt-2 text-base font-medium text-muted-foreground">
-            دليلك الشامل للبحث عن الأدوية، التركيب، الاستخدام، والبدائل
-          </p>
+          {/* Giant logo */}
+          <motion.div variants={fadeUp} className="mx-auto mb-6">
+            <div className="animate-float animate-glow-breathe inline-block">
+              <img
+                src="/logo-transparent.png"
+                alt="معلومات الدواء"
+                className="mx-auto h-44 w-44 object-contain md:h-52 md:w-52"
+              />
+            </div>
+          </motion.div>
+
+          <motion.h1 variants={fadeUp} className="text-4xl font-black text-gradient md:text-5xl">
+            معلومات الدواء
+          </motion.h1>
+
+          <motion.p variants={fadeUp} className="mt-3 text-base font-medium text-muted-foreground md:text-lg">
+            بوابتك لمعرفة كل ما يخص الأدوية، التركيب، الاستخدام، والبدائل
+          </motion.p>
         </motion.div>
       )}
 
       {/* Search */}
-      <div className="mb-6">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-6"
+      >
         <SearchBar
           value={query}
           onChange={setQuery}
           onSubmit={handleSearch}
           loading={loading}
         />
-      </div>
+      </motion.div>
 
-      {/* Results */}
+      {/* Loading skeletons */}
       {loading && (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="animate-pulse rounded-2xl glass p-4 shadow-card">
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              className="rounded-2xl glass p-4 shadow-card"
+            >
               <div className="flex gap-4">
-                <div className="h-20 w-20 rounded-xl bg-secondary/50" />
-                <div className="flex flex-1 flex-col justify-center gap-2">
-                  <div className="h-4 w-3/4 rounded bg-secondary/50" />
-                  <div className="h-5 w-1/3 rounded bg-secondary/50" />
+                <div className="h-20 w-20 rounded-xl bg-secondary/50 animate-shimmer" />
+                <div className="flex flex-1 flex-col justify-center gap-3">
+                  <div className="h-4 w-3/4 rounded-lg bg-secondary/50 animate-shimmer" />
+                  <div className="h-5 w-1/3 rounded-lg bg-secondary/50 animate-shimmer" />
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}
 
+      {/* Results */}
       {!loading && results.length > 0 && (
-        <div className="space-y-3">
-          <p className="text-sm font-semibold text-muted-foreground">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="show"
+          className="space-y-3"
+        >
+          <motion.p variants={fadeUp} className="text-sm font-semibold text-muted-foreground">
             تم العثور على {results.length} نتيجة
-          </p>
+          </motion.p>
           {results.map((drug, i) => (
             <DrugCard
               key={drug.id}
@@ -99,63 +137,74 @@ function HomePage() {
               onToggleFavorite={() => toggleFavorite(drug)}
             />
           ))}
-        </div>
+        </motion.div>
       )}
 
+      {/* No results */}
       {!loading && searched && results.length === 0 && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4 }}
           className="mt-12 text-center"
         >
-          <Search className="mx-auto h-16 w-16 text-muted-foreground/30" />
-          <p className="mt-4 text-lg font-bold text-muted-foreground">
-            لا توجد نتائج
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground/70">
-            حاول البحث باسم مختلف
-          </p>
+          <Search className="mx-auto h-16 w-16 text-muted-foreground/20" />
+          <p className="mt-4 text-lg font-bold text-muted-foreground">لا توجد نتائج</p>
+          <p className="mt-1 text-sm text-muted-foreground/60">حاول البحث باسم مختلف</p>
         </motion.div>
       )}
 
       {/* Promo Banner */}
       {!searched && (
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-10 rounded-3xl gradient-promo p-6 text-white shadow-premium"
+          transition={{ delay: 0.6, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 overflow-hidden rounded-3xl gradient-promo p-6 text-white shadow-premium relative"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <Code className="h-6 w-6" />
-            <h2 className="text-lg font-bold">لو عايز أي فكرة برمجية تساعدك</h2>
-          </div>
-          <p className="text-sm text-white/80 leading-relaxed mb-4">
-            إذا كان موقع أو تطبيق أو برنامج، تواصل معي وهنفذهالك باحترافية
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="tel:01205669854"
-              className="flex items-center gap-2 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-2.5 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
-            >
-              <Phone className="h-4 w-4" />
-              01205669854
-            </a>
-            <a
-              href="tel:01008317208"
-              className="flex items-center gap-2 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-2.5 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
-            >
-              <Phone className="h-4 w-4" />
-              01008317208
-            </a>
+          {/* Decorative circles */}
+          <div className="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-white/5 blur-2xl" />
+          <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
+
+          <div className="relative">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+                <Code className="h-5 w-5" />
+              </div>
+              <h2 className="text-lg font-bold">لو عايز أي فكرة برمجية تساعدك</h2>
+            </div>
+            <p className="text-sm text-white/75 leading-relaxed mb-5">
+              إذا كان موقع أو تطبيق أو برنامج، تواصل معي وهنفذهالك باحترافية
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="tel:01205669854"
+                className="flex items-center gap-2 rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-2.5 text-sm font-bold text-white border border-white/15 hover:bg-white/25 transition-all duration-300"
+              >
+                <Phone className="h-4 w-4" />
+                01205669854
+              </a>
+              <a
+                href="tel:01008317208"
+                className="flex items-center gap-2 rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-2.5 text-sm font-bold text-white border border-white/15 hover:bg-white/25 transition-all duration-300"
+              >
+                <Phone className="h-4 w-4" />
+                01008317208
+              </a>
+            </div>
           </div>
         </motion.div>
       )}
 
       {/* Footer */}
-      <p className="mt-8 text-center text-xs font-medium text-muted-foreground/50">
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="mt-10 text-center text-xs font-medium text-muted-foreground/40"
+      >
         تم الصنع والتطوير بواسطة مينا فيلبس
-      </p>
+      </motion.p>
     </div>
   );
 }
