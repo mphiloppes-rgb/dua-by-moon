@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Pill, Star, Heart, Phone, Code, Info } from "lucide-react";
+import { Star, Phone, Code, Info, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "عن التطبيق - دوا" },
-      { name: "description", content: "تطبيق دوا - مساعدك الطبي الذكي للبحث عن الأدوية والبدائل" },
+      { title: "عن التطبيق - معلومات الدواء" },
+      { name: "description", content: "تطبيق معلومات الدواء - دليلك الشامل للبحث عن الأدوية والبدائل" },
     ],
   }),
   component: AboutPage,
@@ -19,6 +19,7 @@ function AboutPage() {
     { icon: "💡", title: "معرفة البدائل المتاحة" },
     { icon: "❤️", title: "حفظ الأدوية المفضلة" },
     { icon: "📤", title: "مشاركة بيانات الأدوية" },
+    { icon: "🌙", title: "وضع ليلي أنيق" },
     { icon: "🌍", title: "دعم كامل للغة العربية" },
   ];
 
@@ -30,13 +31,15 @@ function AboutPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8 text-center"
       >
-        <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-3xl gradient-primary shadow-glow">
-          <Pill className="h-12 w-12 text-primary-foreground" />
-        </div>
-        <h1 className="text-3xl font-extrabold text-gradient">دوا - Dua</h1>
-        <p className="mt-1 text-base font-semibold text-primary">مساعدك الطبي الذكي</p>
+        <img
+          src="/logo.png"
+          alt="معلومات الدواء"
+          className="mx-auto mb-4 h-24 w-24 object-contain drop-shadow-lg"
+        />
+        <h1 className="text-3xl font-black text-gradient">معلومات الدواء</h1>
+        <p className="mt-1 text-base font-semibold text-primary">دليلك الشامل للبحث عن الأدوية</p>
         <span className="mt-2 inline-block rounded-full glass px-3 py-1 text-xs font-bold text-primary">
-          الاصدار 5.0.0
+          الإصدار 5.0.0
         </span>
       </motion.div>
 
@@ -47,7 +50,7 @@ function AboutPage() {
         delay={0.05}
       >
         <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-muted-foreground">
-          تطبيق "دوا" هو رفيقك الصحي المتكامل للبحث عن الأدوية، معرفة البدائل، وإدارة جدول أدويتك اليومي بكل سهولة وأمان.
+          بوابتك لمعرفة كل ما يخص الأدوية، التركيب، الاستخدام، والبدائل. تم تصميمه لتسهيل البحث عن الأدوية بشكل سريع وآمن.
         </p>
       </GlassCard>
 
@@ -57,7 +60,7 @@ function AboutPage() {
         title="المميزات الرئيسية"
         delay={0.1}
       >
-        <div className="space-y-3">
+        <div className="space-y-2">
           {features.map((f) => (
             <div key={f.title} className="flex items-center gap-3 rounded-xl glass px-4 py-3">
               <span className="text-xl">{f.icon}</span>
@@ -70,12 +73,15 @@ function AboutPage() {
       {/* Developer card */}
       <GlassCard
         icon={<Code className="h-5 w-5 text-primary" />}
-        title="تصميم وتطوير"
+        title="المطور والمسؤول"
         delay={0.2}
       >
-        <p className="text-sm font-medium leading-relaxed text-muted-foreground">
+        <p className="text-sm font-medium leading-relaxed text-muted-foreground mb-3">
           تم تصميم وتطوير الموقع بواسطة{" "}
           <span className="font-bold text-foreground">مينا فيلبس</span>
+        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          لو عايز أي فكرة برمجية تساعدك في أي حاجة، إذا كان موقع أو تطبيق أو برنامج، تواصل معي
         </p>
       </GlassCard>
 
@@ -84,26 +90,26 @@ function AboutPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="mb-4 rounded-3xl glass-strong p-5 border border-primary/10"
+        className="mb-4 rounded-3xl gradient-promo p-6 text-white shadow-premium"
       >
         <div className="mb-4 flex items-center gap-3">
-          <Phone className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-bold text-foreground">تواصل معنا</h2>
+          <MessageCircle className="h-6 w-6" />
+          <h2 className="text-lg font-bold">تواصل معنا</h2>
         </div>
-        <p className="mb-4 text-sm text-muted-foreground leading-relaxed">
-          للاقتراحات أو الإبلاغ عن أي مشكلة تقنية، يمكنك التواصل مباشرة
+        <p className="mb-4 text-sm text-white/80 leading-relaxed">
+          للاقتراحات أو الإبلاغ عن أي مشكلة تقنية، أو لطلب تنفيذ فكرة برمجية
         </p>
         <div className="space-y-3">
           <a
             href="tel:01205669854"
-            className="flex items-center justify-center gap-3 rounded-2xl gradient-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-medical transition-opacity hover:opacity-90"
+            className="flex items-center justify-center gap-3 rounded-2xl bg-white/20 backdrop-blur-sm px-5 py-3 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
           >
             <Phone className="h-4 w-4" />
             01205669854
           </a>
           <a
             href="tel:01008317208"
-            className="flex items-center justify-center gap-3 rounded-2xl glass border border-primary/20 px-5 py-3 text-sm font-bold text-primary transition-all hover:bg-primary/5"
+            className="flex items-center justify-center gap-3 rounded-2xl bg-white/20 backdrop-blur-sm px-5 py-3 text-sm font-bold text-white border border-white/20 hover:bg-white/30 transition-all"
           >
             <Phone className="h-4 w-4" />
             01008317208
@@ -111,14 +117,14 @@ function AboutPage() {
         </div>
       </motion.div>
 
-      {/* Footer credit */}
+      {/* Footer */}
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
-        className="mt-8 text-center text-xs font-medium text-muted-foreground/60"
+        className="mt-8 text-center text-xs font-medium text-muted-foreground/50"
       >
-        © {new Date().getFullYear()} دوا — تم التصميم والتطوير بواسطة مينا فيلبس
+        © {new Date().getFullYear()} معلومات الدواء — تم الصنع والتطوير بواسطة مينا فيلبس
       </motion.p>
     </div>
   );

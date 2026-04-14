@@ -3,6 +3,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Cairo + Tajawal fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -52,59 +55,112 @@
 
 :root {
   --radius: 1rem;
-  --font-cairo: 'Cairo', sans-serif;
+  --font-cairo: 'Tajawal', 'Cairo', sans-serif;
 
-  /* Liquid Glass palette */
-  --primary: oklch(0.50 0.20 265);
-  --primary-light: oklch(0.65 0.22 265);
-  --primary-foreground: oklch(0.98 0.005 265);
-  --accent: oklch(0.60 0.18 195);
-  --accent-foreground: oklch(0.98 0.005 195);
+  /* Premium Medical Teal-Green palette */
+  --primary: hsl(168, 80%, 36%);
+  --primary-light: hsl(168, 70%, 48%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(200, 75%, 42%);
+  --accent-foreground: hsl(0, 0%, 100%);
 
-  --background: oklch(0.96 0.015 265);
-  --foreground: oklch(0.13 0.04 265);
-  --card: oklch(0.99 0.005 265 / 0.7);
-  --card-foreground: oklch(0.13 0.04 265);
-  --popover: oklch(0.99 0.005 265 / 0.85);
-  --popover-foreground: oklch(0.13 0.04 265);
+  --background: hsl(160, 20%, 97%);
+  --foreground: hsl(200, 30%, 15%);
+  --card: hsl(0, 0%, 100% / 0.75);
+  --card-foreground: hsl(200, 30%, 15%);
+  --popover: hsl(0, 0%, 100% / 0.9);
+  --popover-foreground: hsl(200, 30%, 15%);
 
-  --secondary: oklch(0.94 0.02 265 / 0.6);
-  --secondary-foreground: oklch(0.13 0.04 265);
-  --muted: oklch(0.93 0.015 265 / 0.5);
-  --muted-foreground: oklch(0.45 0.04 265);
+  --secondary: hsl(168, 15%, 93%);
+  --secondary-foreground: hsl(200, 30%, 15%);
+  --muted: hsl(168, 10%, 92%);
+  --muted-foreground: hsl(200, 15%, 45%);
 
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.98 0.005 25);
-  --success: oklch(0.6 0.17 155);
-  --warning: oklch(0.75 0.16 80);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --success: hsl(142, 71%, 45%);
+  --warning: hsl(38, 92%, 50%);
 
-  --border: oklch(0.88 0.02 265 / 0.4);
-  --input: oklch(0.92 0.015 265 / 0.5);
-  --ring: oklch(0.55 0.22 265);
+  --border: hsl(168, 15%, 88%);
+  --input: hsl(168, 10%, 92%);
+  --ring: hsl(168, 80%, 36%);
 
-  --chart-1: oklch(0.50 0.20 265);
-  --chart-2: oklch(0.60 0.18 195);
-  --chart-3: oklch(0.6 0.17 155);
-  --chart-4: oklch(0.75 0.16 80);
-  --chart-5: oklch(0.55 0.22 25);
+  --chart-1: hsl(168, 80%, 36%);
+  --chart-2: hsl(200, 75%, 42%);
+  --chart-3: hsl(142, 71%, 45%);
+  --chart-4: hsl(38, 92%, 50%);
+  --chart-5: hsl(0, 72%, 51%);
 
-  --sidebar: oklch(0.97 0.01 265 / 0.6);
-  --sidebar-foreground: oklch(0.13 0.04 265);
-  --sidebar-primary: oklch(0.50 0.20 265);
-  --sidebar-primary-foreground: oklch(0.98 0.005 265);
-  --sidebar-accent: oklch(0.94 0.02 265 / 0.5);
-  --sidebar-accent-foreground: oklch(0.13 0.04 265);
-  --sidebar-border: oklch(0.88 0.02 265 / 0.3);
-  --sidebar-ring: oklch(0.55 0.22 265);
+  --sidebar: hsl(0, 0%, 100% / 0.6);
+  --sidebar-foreground: hsl(200, 30%, 15%);
+  --sidebar-primary: hsl(168, 80%, 36%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(168, 15%, 93%);
+  --sidebar-accent-foreground: hsl(200, 30%, 15%);
+  --sidebar-border: hsl(168, 15%, 88%);
+  --sidebar-ring: hsl(168, 80%, 36%);
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, oklch(0.45 0.22 270), oklch(0.55 0.25 255), oklch(0.60 0.18 195));
-  --gradient-header: linear-gradient(135deg, oklch(0.30 0.18 270 / 0.9), oklch(0.40 0.20 260 / 0.9));
-  --gradient-card: linear-gradient(135deg, oklch(0.99 0.005 265 / 0.4), oklch(0.97 0.01 265 / 0.6));
-  --gradient-accent: linear-gradient(135deg, oklch(0.55 0.18 195), oklch(0.65 0.20 180));
-  --gradient-mesh: radial-gradient(ellipse at 20% 50%, oklch(0.70 0.18 270 / 0.15) 0%, transparent 50%),
-                    radial-gradient(ellipse at 80% 20%, oklch(0.65 0.20 195 / 0.12) 0%, transparent 50%),
-                    radial-gradient(ellipse at 50% 80%, oklch(0.72 0.15 320 / 0.10) 0%, transparent 50%);
+  --gradient-primary: linear-gradient(135deg, hsl(168, 80%, 32%), hsl(180, 70%, 38%), hsl(200, 75%, 42%));
+  --gradient-header: linear-gradient(135deg, hsl(168, 75%, 28%), hsl(195, 70%, 32%));
+  --gradient-card: linear-gradient(135deg, hsl(0, 0%, 100% / 0.5), hsl(168, 20%, 98% / 0.7));
+  --gradient-accent: linear-gradient(135deg, hsl(200, 75%, 42%), hsl(220, 70%, 50%));
+  --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsl(168, 60%, 85% / 0.3) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, hsl(200, 60%, 85% / 0.25) 0%, transparent 50%),
+                    radial-gradient(ellipse at 50% 80%, hsl(142, 50%, 88% / 0.2) 0%, transparent 50%);
+  --gradient-promo: linear-gradient(135deg, hsl(168, 80%, 32%), hsl(200, 75%, 38%));
+}
+
+.dark {
+  --primary: hsl(168, 80%, 45%);
+  --primary-light: hsl(168, 70%, 55%);
+  --primary-foreground: hsl(200, 30%, 8%);
+  --accent: hsl(200, 75%, 52%);
+  --accent-foreground: hsl(200, 30%, 8%);
+
+  --background: hsl(210, 25%, 8%);
+  --foreground: hsl(160, 10%, 92%);
+  --card: hsl(210, 20%, 14% / 0.7);
+  --card-foreground: hsl(160, 10%, 92%);
+  --popover: hsl(210, 20%, 12% / 0.9);
+  --popover-foreground: hsl(160, 10%, 92%);
+
+  --secondary: hsl(210, 15%, 18%);
+  --secondary-foreground: hsl(160, 10%, 92%);
+  --muted: hsl(210, 12%, 20%);
+  --muted-foreground: hsl(200, 10%, 58%);
+
+  --destructive: hsl(0, 72%, 55%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --success: hsl(142, 71%, 50%);
+  --warning: hsl(38, 92%, 55%);
+
+  --border: hsl(210, 15%, 22%);
+  --input: hsl(210, 12%, 20%);
+  --ring: hsl(168, 80%, 45%);
+
+  --chart-1: hsl(168, 80%, 45%);
+  --chart-2: hsl(200, 75%, 52%);
+  --chart-3: hsl(142, 71%, 50%);
+  --chart-4: hsl(38, 92%, 55%);
+  --chart-5: hsl(0, 72%, 55%);
+
+  --sidebar: hsl(210, 20%, 12% / 0.6);
+  --sidebar-foreground: hsl(160, 10%, 92%);
+  --sidebar-primary: hsl(168, 80%, 45%);
+  --sidebar-primary-foreground: hsl(200, 30%, 8%);
+  --sidebar-accent: hsl(210, 15%, 18%);
+  --sidebar-accent-foreground: hsl(160, 10%, 92%);
+  --sidebar-border: hsl(210, 15%, 22%);
+  --sidebar-ring: hsl(168, 80%, 45%);
+
+  --gradient-primary: linear-gradient(135deg, hsl(168, 80%, 38%), hsl(180, 70%, 42%), hsl(200, 75%, 48%));
+  --gradient-header: linear-gradient(135deg, hsl(210, 30%, 10%), hsl(210, 25%, 14%));
+  --gradient-card: linear-gradient(135deg, hsl(210, 20%, 14% / 0.5), hsl(210, 20%, 18% / 0.6));
+  --gradient-accent: linear-gradient(135deg, hsl(200, 75%, 48%), hsl(220, 70%, 55%));
+  --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsl(168, 60%, 30% / 0.12) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, hsl(200, 60%, 30% / 0.1) 0%, transparent 50%),
+                    radial-gradient(ellipse at 50% 80%, hsl(260, 50%, 25% / 0.08) 0%, transparent 50%);
+  --gradient-promo: linear-gradient(135deg, hsl(168, 80%, 38%), hsl(200, 75%, 44%));
 }
 
 @layer base {
@@ -125,10 +181,6 @@
   }
 }
 
-/* Cairo font from Google */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
-
-/* Custom utility classes */
 @layer utilities {
   .gradient-primary {
     background: var(--gradient-primary);
@@ -139,39 +191,56 @@
   .gradient-accent {
     background: var(--gradient-accent);
   }
+  .gradient-promo {
+    background: var(--gradient-promo);
+  }
 
   .glass {
-    background: oklch(1 0 0 / 0.45);
+    background: hsl(0, 0%, 100% / 0.4);
     backdrop-filter: blur(20px) saturate(1.8);
     -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    border: 1px solid oklch(1 0 0 / 0.3);
+    border: 1px solid hsl(0, 0%, 100% / 0.25);
+  }
+
+  .dark .glass {
+    background: hsl(210, 20%, 18% / 0.4);
+    border: 1px solid hsl(0, 0%, 100% / 0.08);
   }
 
   .glass-strong {
-    background: oklch(1 0 0 / 0.6);
+    background: hsl(0, 0%, 100% / 0.6);
     backdrop-filter: blur(30px) saturate(2);
     -webkit-backdrop-filter: blur(30px) saturate(2);
-    border: 1px solid oklch(1 0 0 / 0.4);
+    border: 1px solid hsl(0, 0%, 100% / 0.35);
+  }
+
+  .dark .glass-strong {
+    background: hsl(210, 20%, 15% / 0.6);
+    border: 1px solid hsl(0, 0%, 100% / 0.1);
   }
 
   .glass-header {
-    background: linear-gradient(135deg, oklch(0.30 0.18 270 / 0.85), oklch(0.40 0.20 260 / 0.85));
+    background: var(--gradient-header);
     backdrop-filter: blur(24px) saturate(1.6);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
-    border-bottom: 1px solid oklch(1 0 0 / 0.15);
+    border-bottom: 1px solid hsl(0, 0%, 100% / 0.12);
   }
 
   .shadow-medical {
-    box-shadow: 0 10px 40px -10px oklch(0.50 0.20 265 / 0.25),
-                0 0 0 1px oklch(1 0 0 / 0.1) inset;
+    box-shadow: 0 10px 40px -10px hsl(168, 80%, 36% / 0.25),
+                0 0 0 1px hsl(0, 0%, 100% / 0.08) inset;
   }
   .shadow-card {
-    box-shadow: 0 4px 24px -4px oklch(0 0 0 / 0.08),
-                0 0 0 1px oklch(1 0 0 / 0.2) inset;
+    box-shadow: 0 4px 24px -4px hsl(0, 0%, 0% / 0.08),
+                0 0 0 1px hsl(0, 0%, 100% / 0.15) inset;
   }
   .shadow-glow {
-    box-shadow: 0 0 30px oklch(0.55 0.22 265 / 0.3),
-                0 0 60px oklch(0.60 0.18 195 / 0.15);
+    box-shadow: 0 0 30px hsl(168, 80%, 40% / 0.25),
+                0 0 60px hsl(200, 75%, 42% / 0.12);
+  }
+  .shadow-premium {
+    box-shadow: 0 20px 60px -15px hsl(168, 80%, 36% / 0.2),
+                0 0 0 1px hsl(0, 0%, 100% / 0.1) inset;
   }
 
   .text-gradient {
@@ -185,7 +254,7 @@
 /* Splash screen animations */
 @keyframes splash-pulse {
   0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
 
 @keyframes splash-ring {
@@ -212,10 +281,19 @@
 
 /* Voice recording pulse */
 @keyframes voice-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.55 0.22 25 / 0.4); }
-  50% { box-shadow: 0 0 0 12px oklch(0.55 0.22 25 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 hsl(0, 72%, 51% / 0.4); }
+  50% { box-shadow: 0 0 0 12px hsl(0, 72%, 51% / 0); }
 }
 
 .voice-recording {
   animation: voice-pulse 1.5s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
