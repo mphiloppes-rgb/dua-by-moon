@@ -33,13 +33,18 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "دوا - مساعدك الطبي الذكي" },
+      { title: "دوا - مساعدك الطبي الذكي - بواسطه مينا فيلبس" },
       { name: "description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
       { name: "author", content: "Mina Philips" },
-      { property: "og:title", content: "دوا - مساعدك الطبي الذكي" },
+      { property: "og:title", content: "دوا - مساعدك الطبي الذكي - بواسطه مينا فيلبس" },
       { property: "og:description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
       { property: "og:type", content: "website" },
       { name: "theme-color", content: "#6D28D9" },
+      { name: "twitter:title", content: "دوا - مساعدك الطبي الذكي - بواسطه مينا فيلبس" },
+      { name: "twitter:description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/bCYlynWDepbTViTrIZszwqprOZP2/social-images/social-1776171689731-1000010329.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/bCYlynWDepbTViTrIZszwqprOZP2/social-images/social-1776171689731-1000010329.webp" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
