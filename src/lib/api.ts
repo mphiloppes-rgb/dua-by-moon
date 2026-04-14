@@ -1,4 +1,4 @@
-const BASE_URL = "https://moelshafey.top/API/MD";
+import { proxySearchDrugs, proxyGetDrugInfo } from "./api.server";
 
 export interface Drug {
   id: string;
@@ -10,15 +10,9 @@ export interface Drug {
 
 export async function searchDrugs(query: string): Promise<Drug[]> {
   try {
-    const res = await fetch(`${BASE_URL}/search.php?name=${encodeURIComponent(query)}`);
-    const data = await res.json();
-
+    const data = await proxySearchDrugs({ data: { query } });
     if (Array.isArray(data)) {
       return data.map(normalizeDrug);
-    } else if (data?.products) {
-      return data.products.map(normalizeDrug);
-    } else if (data?.data) {
-      return data.data.map(normalizeDrug);
     }
     return [];
   } catch {
@@ -28,12 +22,8 @@ export async function searchDrugs(query: string): Promise<Drug[]> {
 
 export async function getDrugInfo(id: string): Promise<string> {
   try {
-    const res = await fetch(`${BASE_URL}/info.php?id=${encodeURIComponent(id)}`);
-    const data = await res.json();
-    if (data && !data.error) {
-      return String(data.msg || "");
-    }
-    return "";
+    const result = await proxyGetDrugInfo({ data: { id } });
+    return typeof result === "string" ? result : "";
   } catch {
     return "";
   }
