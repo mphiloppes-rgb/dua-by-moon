@@ -1,4 +1,4 @@
-import { proxySearchDrugs, proxyGetDrugInfo } from "./api.server";
+import { proxySearchDrugs, proxyGetDrugInfo } from "./api.functions";
 
 export interface Drug {
   id: string;
