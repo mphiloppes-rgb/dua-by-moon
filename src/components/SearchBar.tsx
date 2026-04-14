@@ -23,9 +23,9 @@ export function SearchBar({ value, onChange, onSubmit, loading }: SearchBarProps
   const startListening = useCallback(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
+    if (!SR) return;
 
-    const recognition = new SpeechRecognition();
+    const recognition = new SR();
     recognition.lang = "ar-EG";
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
