@@ -54,9 +54,9 @@ export function SplashScreen() {
               className="splash-pulse"
             >
               <img
-                src="/logo-transparent.png"
+                src="/logo-premium.png"
                 alt="معلومات الدواء"
-                className="h-36 w-36 object-contain drop-shadow-[0_0_40px_hsl(162,72%,40%,0.4)]"
+                className="h-40 w-40 object-contain drop-shadow-[0_0_60px_hsl(162,72%,45%,0.55)]"
               />
             </motion.div>
 

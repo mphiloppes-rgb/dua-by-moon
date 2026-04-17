@@ -17,9 +17,9 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src="/logo-transparent.png"
+            src="/logo-premium.png"
             alt="معلومات الدواء"
-            className="h-9 w-9 object-contain drop-shadow-md"
+            className="h-10 w-10 object-contain drop-shadow-[0_2px_8px_hsl(162,72%,40%,0.5)]"
           />
           <span className="text-lg font-bold text-white tracking-tight">
             معلومات الدواء

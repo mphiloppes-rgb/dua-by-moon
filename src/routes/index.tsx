@@ -3,9 +3,10 @@ import { useState, useCallback } from "react";
 import { searchDrugs, type Drug } from "@/lib/api";
 import { SearchBar } from "@/components/SearchBar";
 import { DrugCard } from "@/components/DrugCard";
+import { DrugScanner } from "@/components/DrugScanner";
 import { useFavorites } from "@/hooks/use-favorites";
-import { motion } from "framer-motion";
-import { Search, Phone, Code } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, Phone, Code, ScanLine, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,10 +22,7 @@ export const Route = createFileRoute("/")({
 
 const stagger = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
-  },
+  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
 const fadeUp = {
@@ -37,44 +35,65 @@ function HomePage() {
   const [results, setResults] = useState<Drug[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [scannerOpen, setScannerOpen] = useState(false);
   const { isFavorite, toggleFavorite } = useFavorites();
 
-  const handleSearch = useCallback(async () => {
-    if (!query.trim()) return;
+  const runSearch = useCallback(async (q: string) => {
+    if (!q.trim()) return;
     setLoading(true);
     setSearched(true);
-    const data = await searchDrugs(query.trim());
+    const data = await searchDrugs(q.trim());
     setResults(data);
     setLoading(false);
-  }, [query]);
+  }, []);
+
+  const handleSearch = useCallback(() => runSearch(query), [query, runSearch]);
+
+  const handleIdentified = useCallback((searchQuery: string) => {
+    setQuery(searchQuery);
+    runSearch(searchQuery);
+  }, [runSearch]);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
-      {/* Hero section */}
+      {/* Hero */}
       {!searched && (
         <motion.div
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="mb-10 text-center"
+          className="mb-8 text-center"
         >
-          {/* Giant logo */}
-          <motion.div variants={fadeUp} className="mx-auto mb-6">
-            <div className="animate-float animate-glow-breathe inline-block">
+          {/* Hero Logo - Large & centered */}
+          <motion.div variants={fadeUp} className="relative mx-auto mb-6 flex items-center justify-center">
+            {/* Outer rotating glow ring */}
+            <motion.div
+              className="absolute h-72 w-72 rounded-full opacity-50"
+              style={{
+                background: "conic-gradient(from 0deg, hsl(162,72%,45%/0.3), hsl(195,80%,50%/0.3), hsl(162,72%,45%/0.3))",
+                filter: "blur(40px)",
+              }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="relative"
+            >
               <img
-                src="/logo-transparent.png"
+                src="/logo-premium.png"
                 alt="معلومات الدواء"
-                className="mx-auto h-44 w-44 object-contain md:h-52 md:w-52"
+                className="h-48 w-48 md:h-56 md:w-56 object-contain drop-shadow-[0_20px_60px_hsl(162,72%,40%,0.45)]"
               />
-            </div>
+            </motion.div>
           </motion.div>
 
-          <motion.h1 variants={fadeUp} className="text-4xl font-black text-gradient md:text-5xl">
+          <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-black text-gradient leading-tight">
             معلومات الدواء
           </motion.h1>
-
-          <motion.p variants={fadeUp} className="mt-3 text-base font-medium text-muted-foreground md:text-lg">
-            بوابتك لمعرفة كل ما يخص الأدوية، التركيب، الاستخدام، والبدائل
+          <motion.p variants={fadeUp} className="mt-3 text-base md:text-lg font-medium text-muted-foreground">
+            ابحث، صور، اعرف كل التفاصيل بضغطة واحدة
           </motion.p>
         </motion.div>
       )}
@@ -84,7 +103,7 @@ function HomePage() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-6"
+        className="mb-3"
       >
         <SearchBar
           value={query}
@@ -94,7 +113,23 @@ function HomePage() {
         />
       </motion.div>
 
-      {/* Loading skeletons */}
+      {/* AI Scan CTA */}
+      <motion.button
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.4 }}
+        whileTap={{ scale: 0.97 }}
+        onClick={() => setScannerOpen(true)}
+        className="mb-6 w-full flex items-center justify-center gap-2 rounded-2xl glass-strong border border-primary/25 py-3.5 text-sm font-bold text-foreground shadow-card hover:shadow-glow transition-all duration-300 group"
+      >
+        <div className="relative">
+          <ScanLine className="h-5 w-5 text-primary" />
+          <Sparkles className="h-3 w-3 text-accent absolute -top-1 -right-1 animate-pulse" />
+        </div>
+        <span>صور الدواء وسيتعرف عليه الذكاء الاصطناعي</span>
+      </motion.button>
+
+      {/* Loading */}
       {loading && (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
@@ -150,11 +185,11 @@ function HomePage() {
         >
           <Search className="mx-auto h-16 w-16 text-muted-foreground/20" />
           <p className="mt-4 text-lg font-bold text-muted-foreground">لا توجد نتائج</p>
-          <p className="mt-1 text-sm text-muted-foreground/60">حاول البحث باسم مختلف</p>
+          <p className="mt-1 text-sm text-muted-foreground/60">حاول البحث باسم مختلف أو صور الدواء</p>
         </motion.div>
       )}
 
-      {/* Promo Banner */}
+      {/* Promo */}
       {!searched && (
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -162,10 +197,8 @@ function HomePage() {
           transition={{ delay: 0.6, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 overflow-hidden rounded-3xl gradient-promo p-6 text-white shadow-premium relative"
         >
-          {/* Decorative circles */}
           <div className="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-white/5 blur-2xl" />
           <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
-
           <div className="relative">
             <div className="flex items-center gap-3 mb-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
@@ -196,7 +229,6 @@ function HomePage() {
         </motion.div>
       )}
 
-      {/* Footer */}
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -205,6 +237,16 @@ function HomePage() {
       >
         تم الصنع والتطوير بواسطة مينا فيلبس
       </motion.p>
+
+      {/* Scanner Modal */}
+      <AnimatePresence>
+        {scannerOpen && (
+          <DrugScanner
+            onIdentified={handleIdentified}
+            onClose={() => setScannerOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
