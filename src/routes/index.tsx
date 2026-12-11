@@ -11,10 +11,10 @@ import { Search, Phone, Code, ScanLine, Sparkles } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "معلومات الدواء - دليلك الشامل للبحث عن الأدوية" },
-      { name: "description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
-      { property: "og:title", content: "معلومات الدواء - دليلك الشامل للبحث عن الأدوية" },
-      { property: "og:description", content: "ابحث عن الأدوية، اعرف الأسعار والبدائل المتاحة بسهولة" },
+      { title: "دواك | Dawak — صحتك ليها ميعاد" },
+      { name: "description", content: "ابحث عن الأدوية والأسعار والبدائل بسهولة. صحتك ليها ميعاد… دواك في ميعاده." },
+      { property: "og:title", content: "دواك | Dawak — صحتك ليها ميعاد" },
+      { property: "og:description", content: "ابحث عن الأدوية والأسعار والبدائل بسهولة. صحتك ليها ميعاد… دواك في ميعاده." },
     ],
   }),
   component: HomePage,
@@ -83,17 +83,17 @@ function HomePage() {
             >
               <img
                 src="/logo-premium.png"
-                alt="معلومات الدواء"
+                alt="دواك Dawak"
                 className="h-48 w-48 md:h-56 md:w-56 object-contain drop-shadow-[0_20px_60px_hsl(162,72%,40%,0.45)]"
               />
             </motion.div>
           </motion.div>
 
           <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-black text-gradient leading-tight">
-            معلومات الدواء
+            دواك
           </motion.h1>
           <motion.p variants={fadeUp} className="mt-3 text-base md:text-lg font-medium text-muted-foreground">
-            ابحث، صور، اعرف كل التفاصيل بضغطة واحدة
+            صحتك ليها ميعاد… دواك في ميعاده
           </motion.p>
         </motion.div>
       )}

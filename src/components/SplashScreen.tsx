@@ -55,7 +55,7 @@ export function SplashScreen() {
             >
               <img
                 src="/logo-premium.png"
-                alt="معلومات الدواء"
+                alt="دواك Dawak"
                 className="h-40 w-40 object-contain drop-shadow-[0_0_60px_hsl(162,72%,45%,0.55)]"
               />
             </motion.div>
@@ -67,7 +67,7 @@ export function SplashScreen() {
               transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
               className="text-3xl font-black text-white tracking-tight"
             >
-              معلومات الدواء
+              دواك
             </motion.h1>
 
             {/* Subtitle */}
@@ -77,7 +77,7 @@ export function SplashScreen() {
               transition={{ delay: 0.7, duration: 0.6, ease: "easeOut" }}
               className="text-sm font-semibold text-white/50"
             >
-              دليلك الشامل للبحث عن الأدوية
+              صحتك ليها ميعاد… دواك في ميعاده
             </motion.p>
 
             {/* Loading dots */}

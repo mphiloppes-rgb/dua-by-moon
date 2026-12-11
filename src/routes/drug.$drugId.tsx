@@ -21,8 +21,8 @@ export const Route = createFileRoute("/drug/$drugId")({
   }),
   head: () => ({
     meta: [
-      { title: "تفاصيل الدواء - معلومات الدواء" },
-      { name: "description", content: "معلومات وسعر الدواء" },
+      { title: "تفاصيل الدواء - دواك | Dawak" },
+      { name: "description", content: "معلومات وسعر الدواء من دواك. صحتك ليها ميعاد… دواك في ميعاده." },
     ],
   }),
 });

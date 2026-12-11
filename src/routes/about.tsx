@@ -5,8 +5,8 @@ import { Star, Phone, Code, Info, MessageCircle } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "عن التطبيق - معلومات الدواء" },
-      { name: "description", content: "تطبيق معلومات الدواء - دليلك الشامل للبحث عن الأدوية والبدائل" },
+      { title: "عن دواك | Dawak" },
+      { name: "description", content: "دواك: ابحث عن الأدوية والأسعار والبدائل. صحتك ليها ميعاد… دواك في ميعاده." },
     ],
   }),
   component: AboutPage,
@@ -45,12 +45,12 @@ function AboutPage() {
         <div className="animate-glow-breathe inline-block mb-4">
           <img
             src="/logo-transparent.png"
-            alt="معلومات الدواء"
+            alt="دواك Dawak"
             className="mx-auto h-28 w-28 object-contain"
           />
         </div>
-        <h1 className="text-3xl font-black text-gradient">معلومات الدواء</h1>
-        <p className="mt-1 text-base font-semibold text-primary">دليلك الشامل للبحث عن الأدوية</p>
+        <h1 className="text-3xl font-black text-gradient">دواك</h1>
+        <p className="mt-1 text-base font-semibold text-primary">صحتك ليها ميعاد… دواك في ميعاده</p>
         <span className="mt-3 inline-block rounded-full glass px-4 py-1.5 text-xs font-bold text-primary">
           الإصدار 5.0.0
         </span>
@@ -149,7 +149,7 @@ function AboutPage() {
         variants={fadeUp}
         className="mt-8 text-center text-xs font-medium text-muted-foreground/40"
       >
-        © {new Date().getFullYear()} معلومات الدواء — تم الصنع والتطوير بواسطة مينا فيلبس
+        © {new Date().getFullYear()} دواك | Dawak — تم الصنع والتطوير بواسطة مينا فيلبس
       </motion.p>
     </motion.div>
   );

@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 export const Route = createFileRoute("/favorites")({
   head: () => ({
     meta: [
-      { title: "المفضلة - معلومات الدواء" },
+      { title: "المفضلة - دواك | Dawak" },
       { name: "description", content: "قائمة الأدوية المحفوظة في المفضلة" },
     ],
   }),
