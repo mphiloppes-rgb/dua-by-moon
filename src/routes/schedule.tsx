@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AlarmClock, Bell, BellRing, Check, Clock3, Download, Pause, Play, Plus, Trash2, Volume2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 type Dose = { id: string; medicine: string; time: string; meal: string; enabled: boolean; takenOn?: string };
-const KEY = "dawak-dose-schedule";
 const initialDoses: Dose[] = [];
 
 export const Route = createFileRoute("/schedule")({
@@ -28,6 +28,9 @@ function SchedulePage() {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [userId, setUserId] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   useEffect(() => {
     const clock = window.setInterval(() => setNow(new Date()), 30000);
@@ -35,19 +38,22 @@ function SchedulePage() {
   }, []);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as { doses?: Dose[]; name?: string; soundEnabled?: boolean };
-        setDoses(parsed.doses ?? []); setName(parsed.name ?? ""); setSoundEnabled(parsed.soundEnabled ?? true);
-      }
-    } catch { /* Ignore invalid local schedule data. */ }
-    setLoaded(true);
+    let active = true;
+    supabase.auth.getUser().then(({ data }) => { if (active) { setUserId(data.user?.id ?? null); setLoaded(true); } });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setUserId(session?.user.id ?? null));
+    return () => { active = false; subscription.unsubscribe(); };
   }, []);
 
   useEffect(() => {
-    if (loaded) localStorage.setItem(KEY, JSON.stringify({ doses, name, soundEnabled }));
-  }, [doses, name, soundEnabled, loaded]);
+    if (!userId) { setDoses([]); return; }
+    let active = true;
+    void supabase.from("dose_schedules").select("id, medicine, dose_time, meal, reminder_name, enabled").eq("user_id", userId).order("dose_time").then(({ data, error }) => {
+      if (!active) return;
+      if (error) setNotice("تعذر تحميل جدول الجرعات. حاول مرة أخرى.");
+      else { setDoses((data ?? []).map((row) => ({ id: row.id, medicine: row.medicine, time: row.dose_time.slice(0, 5), meal: row.meal, enabled: row.enabled }))); if (data?.[0]?.reminder_name) setName(data[0].reminder_name); }
+    });
+    return () => { active = false; };
+  }, [userId]);
 
   useEffect(() => {
     const fired = new Set<string>();
@@ -81,9 +87,27 @@ function SchedulePage() {
   }, [doses, name, soundEnabled]);
 
   const addDose = () => {
-    if (!medicine.trim()) return;
-    setDoses((items) => [...items, { id: crypto.randomUUID(), medicine: medicine.trim(), time, meal, enabled: true }].sort((a, b) => a.time.localeCompare(b.time)));
+    if (!medicine.trim() || !userId) return;
+    void supabase.from("dose_schedules").insert({ user_id: userId, medicine: medicine.trim(), dose_time: `${time}:00`, meal, reminder_name: name }).select("id").single().then(({ data, error }) => {
+      if (error) { setNotice("تعذر حفظ الجرعة. حاول مرة أخرى."); return; }
+      if (data) setDoses((items) => [...items, { id: data.id, medicine: medicine.trim(), time, meal, enabled: true }].sort((a, b) => a.time.localeCompare(b.time)));
+    });
     setMedicine("");
+  };
+  const signIn = async (register: boolean) => {
+    const result = register ? await supabase.auth.signUp({ email, password }) : await supabase.auth.signInWithPassword({ email, password });
+    if (result.error) setNotice(result.error.message);
+    else if (register && !result.data.session) setNotice("راجع بريدك لتأكيد الحساب، ثم سجّل الدخول.");
+    else setNotice("تم تسجيل الدخول.");
+  };
+  const setDoseEnabled = (dose: Dose) => {
+    const enabled = !dose.enabled;
+    setDoses((items) => items.map((item) => item.id === dose.id ? { ...item, enabled } : item));
+    void supabase.from("dose_schedules").update({ enabled }).eq("id", dose.id).then(({ error }) => { if (error) setNotice("تعذر تحديث التذكير في قاعدة البيانات."); });
+  };
+  const deleteDose = (dose: Dose) => {
+    setDoses((items) => items.filter((item) => item.id !== dose.id));
+    void supabase.from("dose_schedules").delete().eq("id", dose.id).then(({ error }) => { if (error) setNotice("تعذر حذف الجرعة من قاعدة البيانات."); });
   };
   const askNotifications = async () => {
     if (!("Notification" in window)) { setNotice("هذا المتصفح لا يدعم إشعارات الويب."); return; }
@@ -110,6 +134,14 @@ function SchedulePage() {
       <p className="mt-3 text-sm leading-6 opacity-90">أضف مواعيد أدويتك لمتابعتها هنا. تنبيهات المتصفح لا تعمل بشكل مضمون عند إغلاق الصفحة أو التطبيق.</p>
     </header>
 
+    {!userId && <section className="mb-5 rounded-3xl glass-strong p-5 shadow-card">
+      <h2 className="mb-2 text-lg font-extrabold">سجّل الدخول لحفظ جدولك</h2><p className="mb-3 text-sm text-muted-foreground">جرعاتك محفوظة في حسابك ويمكن فتحها من أجهزتك بعد تسجيل الدخول.</p>
+      <label className="mb-3 block text-sm font-bold">البريد الإلكتروني<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-border bg-background/70 px-4 py-3" /></label>
+      <label className="mb-3 block text-sm font-bold">كلمة المرور<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-border bg-background/70 px-4 py-3" /></label>
+      <div className="grid grid-cols-2 gap-2"><button onClick={() => void signIn(false)} className="rounded-xl gradient-primary py-3 font-bold text-primary-foreground">دخول</button><button onClick={() => void signIn(true)} className="rounded-xl glass py-3 font-bold">إنشاء حساب</button></div>
+    </section>}
+    {userId && <div className="mb-4 flex items-center justify-between rounded-xl glass px-4 py-3 text-sm"><span>الجدول محفوظ في حسابك</span><button onClick={() => void supabase.auth.signOut()} className="text-primary underline">تسجيل الخروج</button></div>}
+
     {notice && <div role="status" className="mb-4 rounded-2xl border border-primary/20 bg-primary/10 p-4 text-sm font-bold text-foreground">{notice}<button className="ms-3 text-primary underline" onClick={() => setNotice("")}>حسناً</button></div>}
 
     {missed.length > 0 && <section className="mb-5 rounded-3xl border border-destructive/25 bg-destructive/5 p-5 shadow-card" aria-live="polite">
@@ -124,7 +156,7 @@ function SchedulePage() {
       </article>)}</div>
     </section>}
 
-    <section className="mb-5 rounded-3xl glass-strong p-5 shadow-card">
+    {userId && <section className="mb-5 rounded-3xl glass-strong p-5 shadow-card">
       <h2 className="mb-4 text-lg font-extrabold">إضافة دواء للجدول</h2>
       <label className="mb-3 block text-sm font-bold">اسمك للتنبيه الصوتي<input value={name} onChange={(e) => setName(e.target.value)} placeholder="مثال: مينا" className="mt-2 w-full rounded-xl border border-border bg-background/70 px-4 py-3 text-foreground" /></label>
       <label className="mb-3 block text-sm font-bold">اسم الدواء<input value={medicine} onChange={(e) => setMedicine(e.target.value)} placeholder="اكتب اسم الدواء" className="mt-2 w-full rounded-xl border border-border bg-background/70 px-4 py-3 text-foreground" /></label>
@@ -133,7 +165,7 @@ function SchedulePage() {
         <label className="text-sm font-bold">بالنسبة للأكل<select value={meal} onChange={(e) => setMeal(e.target.value)} className="mt-2 w-full rounded-xl border border-border bg-background/70 px-3 py-3 text-foreground"><option>بعد الأكل</option><option>قبل الأكل</option><option>مع الأكل</option><option>بدون ارتباط بالأكل</option></select></label>
       </div>
       <button onClick={addDose} className="w-full rounded-xl gradient-primary py-3 font-extrabold text-primary-foreground"><Plus className="me-2 inline h-4 w-4"/>إضافة للجدول</button>
-    </section>
+    </section>}
 
     <section className="mb-5 rounded-3xl glass-strong p-5 shadow-card">
       <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold"><Volume2 className="h-5 w-5 text-primary"/>الصوت والتنبيهات</h2>
@@ -145,10 +177,10 @@ function SchedulePage() {
       <p className="mt-3 text-xs leading-5 text-muted-foreground"><Download className="me-1 inline h-3.5 w-3.5"/>يستخدم الصوت المتاح على جهازك؛ تنزيل مكتبة صوت مصرية تعمل بالخلفية يحتاج ملفات صوت وخدمة تطبيق مخصصة.</p>
     </section>
 
-    <section className="rounded-3xl glass-strong p-5 shadow-card">
+    {userId && <section className="rounded-3xl glass-strong p-5 shadow-card">
       <h2 className="mb-4 flex items-center gap-2 text-lg font-extrabold"><Clock3 className="h-5 w-5 text-primary"/>مواعيد اليوم</h2>
-      {doses.length === 0 ? <p className="rounded-2xl bg-secondary/40 p-5 text-center text-sm text-muted-foreground">لا توجد جرعات بعد — أضف دواءك ومواعيده من الأعلى.</p> : <div className="space-y-3">{doses.map((dose) => <article key={dose.id} className="flex items-center gap-3 rounded-2xl glass p-4"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><BellRing className="h-5 w-5"/></div><div className="min-w-0 flex-1"><h3 className="truncate font-extrabold">{dose.medicine}</h3><p className="text-xs text-muted-foreground">{dose.time} · {dose.meal}</p></div><button aria-label={dose.enabled ? "إيقاف التذكير" : "تفعيل التذكير"} onClick={() => setDoses((items) => items.map((item) => item.id === dose.id ? { ...item, enabled: !item.enabled } : item))} className="rounded-lg p-2 text-primary">{dose.enabled ? <Check className="h-5 w-5"/> : <Pause className="h-5 w-5"/>}</button><button aria-label="حذف الدواء" onClick={() => setDoses((items) => items.filter((item) => item.id !== dose.id))} className="rounded-lg p-2 text-destructive"><Trash2 className="h-4 w-4"/></button></article>)}</div>}
-    </section>
+      {doses.length === 0 ? <p className="rounded-2xl bg-secondary/40 p-5 text-center text-sm text-muted-foreground">لا توجد جرعات بعد — أضف دواءك ومواعيده من الأعلى.</p> : <div className="space-y-3">{doses.map((dose) => <article key={dose.id} className="flex items-center gap-3 rounded-2xl glass p-4"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><BellRing className="h-5 w-5"/></div><div className="min-w-0 flex-1"><h3 className="truncate font-extrabold">{dose.medicine}</h3><p className="text-xs text-muted-foreground">{dose.time} · {dose.meal}</p></div><button aria-label={dose.enabled ? "إيقاف التذكير" : "تفعيل التذكير"} onClick={() => setDoseEnabled(dose)} className="rounded-lg p-2 text-primary">{dose.enabled ? <Check className="h-5 w-5"/> : <Pause className="h-5 w-5"/>}</button><button aria-label="حذف الدواء" onClick={() => deleteDose(dose)} className="rounded-lg p-2 text-destructive"><Trash2 className="h-4 w-4"/></button></article>)}</div>}
+    </section>}
     <p className="mt-4 text-center text-xs text-muted-foreground">التذكير لا يحدد الجرعة الطبية. اتبع وصف طبيبك أو الصيدلي، ولا تعتمد على المتصفح كمنبه طبي وحيد.</p>
   </div>;
 }
