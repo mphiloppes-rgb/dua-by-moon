@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as DrugDrugIdRouteImport } from './routes/drug.$drugId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const FavoritesRoute = FavoritesRouteImport.update({
   path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScheduleRoute = ScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DrugDrugIdRoute = DrugDrugIdRouteImport.update({
   id: '/drug/$drugId',
   path: '/drug/$drugId',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/favorites': typeof FavoritesRoute
+  '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/favorites': typeof FavoritesRoute
+  '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/favorites': typeof FavoritesRoute
+  '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/favorites' | '/drug/$drugId'
+  fullPaths: '/' | '/about' | '/favorites' | '/schedule' | '/drug/$drugId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/favorites' | '/drug/$drugId'
-  id: '__root__' | '/' | '/about' | '/favorites' | '/drug/$drugId'
+  to: '/' | '/about' | '/favorites' | '/schedule' | '/drug/$drugId'
+  id: '__root__' | '/' | '/about' | '/favorites' | '/schedule' | '/drug/$drugId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   FavoritesRoute: typeof FavoritesRoute
+  ScheduleRoute: typeof ScheduleRoute
   DrugDrugIdRoute: typeof DrugDrugIdRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/drug/$drugId': {
       id: '/drug/$drugId'
       path: '/drug/$drugId'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   FavoritesRoute: FavoritesRoute,
+  ScheduleRoute: ScheduleRoute,
   DrugDrugIdRoute: DrugDrugIdRoute,
 }
 export const routeTree = rootRouteImport

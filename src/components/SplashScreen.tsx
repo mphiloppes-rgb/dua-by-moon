@@ -17,10 +17,9 @@ export function SplashScreen() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
-          style={{ background: "linear-gradient(145deg, hsl(204 62% 15%), hsl(158 58% 19%))" }}
+          style={{ background: "radial-gradient(ellipse at 50% 30%, hsl(165 54% 96%), hsl(193 48% 91%) 58%, hsl(152 46% 88%))" }}
         >
-          <video className="absolute inset-0 h-full w-full object-cover opacity-70" src="/dawak-splash.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-slate-950/25 to-slate-950/75" />
+          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 45%, hsl(158 65% 45% / .14), transparent 42%), radial-gradient(circle at 80% 20%, hsl(198 76% 52% / .12), transparent 35%)" }} />
           {/* Ambient orbs */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -54,9 +53,9 @@ export function SplashScreen() {
               className="splash-pulse relative z-10"
             >
               <img
-                src="/dawak-logo.png"
+                src="/logo-transparent.png"
                 alt="دواك Dawak"
-                className="h-36 w-64 object-contain drop-shadow-[0_0_36px_hsl(158,72%,45%,0.42)]"
+                className="h-40 w-64 object-contain drop-shadow-[0_12px_30px_hsl(158,48%,40%,0.22)]"
               />
             </motion.div>
 
@@ -65,7 +64,7 @@ export function SplashScreen() {
               initial={{ y: 25, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
-              className="relative z-10 text-3xl font-black text-white tracking-tight"
+              className="relative z-10 text-3xl font-black text-foreground tracking-tight"
             >
               دواك
             </motion.h1>
@@ -75,7 +74,7 @@ export function SplashScreen() {
               initial={{ y: 15, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.6, ease: "easeOut" }}
-              className="relative z-10 text-sm font-semibold text-white/75"
+              className="relative z-10 text-sm font-semibold text-muted-foreground"
             >
               صحتك ليها ميعاد… دواك في ميعاده
             </motion.p>
@@ -90,7 +89,7 @@ export function SplashScreen() {
               {[0, 1, 2].map((i) => (
                 <motion.div
                   key={i}
-                  className="h-1.5 w-1.5 rounded-full bg-white/30"
+                  className="h-1.5 w-1.5 rounded-full bg-primary/50"
                   animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
                   transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
                 />

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
 import { searchDrugs, type Drug } from "@/lib/api";
 import { SearchBar } from "@/components/SearchBar";
@@ -6,7 +6,7 @@ import { DrugCard } from "@/components/DrugCard";
 import { DrugScanner } from "@/components/DrugScanner";
 import { useFavorites } from "@/hooks/use-favorites";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Phone, Code, ScanLine, Sparkles } from "lucide-react";
+import { Search, Phone, Code, ScanLine, Sparkles, AlarmClock } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,6 +15,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "ابحث عن الأدوية والأسعار والبدائل بسهولة. صحتك ليها ميعاد… دواك في ميعاده." },
       { property: "og:title", content: "دواك | Dawak — صحتك ليها ميعاد" },
       { property: "og:description", content: "ابحث عن الأدوية والأسعار والبدائل بسهولة. صحتك ليها ميعاد… دواك في ميعاده." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HomePage,
@@ -128,6 +130,11 @@ function HomePage() {
         </div>
         <span>صور الدواء وسيتعرف عليه الذكاء الاصطناعي</span>
       </motion.button>
+
+      <Link to="/schedule" className="mb-6 flex items-center justify-between rounded-2xl glass-strong border border-primary/15 p-4 shadow-card transition hover:shadow-premium">
+        <span className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary"><AlarmClock className="h-5 w-5"/></span><span><strong className="block text-sm">نظّم مواعيد أدويتك</strong><small className="text-muted-foreground">جدول الجرعات والتنبيه الصوتي</small></span></span>
+        <span className="text-primary font-bold">جرعاتي ←</span>
+      </Link>
 
       {/* Loading */}
       {loading && (

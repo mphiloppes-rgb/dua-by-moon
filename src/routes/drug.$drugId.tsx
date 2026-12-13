@@ -4,7 +4,7 @@ import { getDrugInfo } from "@/lib/api";
 import { useFavorites } from "@/hooks/use-favorites";
 import { shareDrug } from "@/lib/share";
 import { motion } from "framer-motion";
-import { Heart, ArrowRight, Pill, Loader2, Share2 } from "lucide-react";
+import { Heart, ArrowRight, Pill, Loader2, Share2, ShieldAlert } from "lucide-react";
 
 type DrugSearch = {
   name?: string;
@@ -23,6 +23,10 @@ export const Route = createFileRoute("/drug/$drugId")({
     meta: [
       { title: "تفاصيل الدواء - دواك | Dawak" },
       { name: "description", content: "معلومات وسعر الدواء من دواك. صحتك ليها ميعاد… دواك في ميعاده." },
+      { property: "og:title", content: "تفاصيل الدواء - دواك | Dawak" },
+      { property: "og:description", content: "راجع المعلومات المتاحة عن الدواء قبل الاستخدام، واستشر الطبيب أو الصيدلي." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
@@ -137,13 +141,18 @@ function DrugDetailsPage() {
           </div>
         </div>
 
+        <div className="mt-4 rounded-3xl border border-destructive/20 bg-destructive/5 p-4">
+          <h2 className="flex items-center gap-2 font-extrabold text-destructive"><ShieldAlert className="h-5 w-5"/>تنويه طبي مهم</h2>
+          <p className="mt-2 text-sm leading-6 text-foreground">المعلومات المعروضة للتوعية فقط وليست تشخيصاً أو وصفة علاجية. لا تبدأ الدواء أو تغيّر الجرعة أو مواعيد الاستخدام دون مراجعة طبيبك أو الصيدلي.</p>
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.45 }}
           className="mt-4 rounded-3xl glass-strong p-5 shadow-card"
         >
-          <h2 className="mb-3 text-lg font-bold text-foreground">معلومات الدواء</h2>
+          <h2 className="mb-3 text-lg font-bold text-foreground">الاستخدام والمعلومات المتاحة</h2>
           {loading ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -154,7 +163,7 @@ function DrugDetailsPage() {
             </p>
           ) : (
             <p className="py-4 text-center text-sm text-muted-foreground/50">
-              لا تتوفر معلومات إضافية
+              لا تتوفر تفاصيل موثوقة عن الجرعة أو التردد أو الآثار الجانبية هنا. يرجى مراجعة النشرة الداخلية والطبيب أو الصيدلي.
             </p>
           )}
         </motion.div>

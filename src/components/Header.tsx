@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Search, Heart, Info, Sun, Moon } from "lucide-react";
+import { Search, Heart, Info, Sun, Moon, AlarmClock } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 export function Header() {
@@ -9,6 +9,7 @@ export function Header() {
   const links = [
     { to: "/", label: "البحث", icon: Search },
     { to: "/favorites", label: "المفضلة", icon: Heart },
+    { to: "/schedule", label: "جرعاتي", icon: AlarmClock },
     { to: "/about", label: "عن التطبيق", icon: Info },
   ] as const;
 
