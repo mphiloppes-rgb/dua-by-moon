@@ -94,7 +94,7 @@ function SchedulePage() {
   return <div className="mx-auto max-w-2xl px-4 py-6" dir="rtl">
     <header className="mb-6 rounded-[2rem] gradient-primary p-6 text-primary-foreground shadow-premium">
       <div className="flex items-center gap-3"><AlarmClock className="h-8 w-8"/><div><p className="text-sm opacity-80">روتينك الصحي</p><h1 className="text-2xl font-black">جدول جرعاتي</h1></div></div>
-      <p className="mt-3 text-sm leading-6 opacity-90">أضف مواعيد أدويتك لتذكيرك بها. التنبيهات الصوتية تعمل أثناء بقاء الصفحة مفتوحة.</p>
+      <p className="mt-3 text-sm leading-6 opacity-90">أضف مواعيد أدويتك لمتابعتها هنا. تنبيهات المتصفح لا تعمل بشكل مضمون عند إغلاق الصفحة أو التطبيق.</p>
     </header>
 
     {notice && <div role="status" className="mb-4 rounded-2xl border border-primary/20 bg-primary/10 p-4 text-sm font-bold text-foreground">{notice}<button className="ms-3 text-primary underline" onClick={() => setNotice("")}>حسناً</button></div>}

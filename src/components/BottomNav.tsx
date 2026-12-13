@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Search, Heart, Info, Sun, Moon, AlarmClock } from "lucide-react";
+import { Search, Heart, Info, Sun, Moon, AlarmClock, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -7,6 +7,7 @@ const links = [
   { to: "/", label: "البحث", icon: Search },
   { to: "/favorites", label: "المفضلة", icon: Heart },
   { to: "/schedule", label: "جرعاتي", icon: AlarmClock },
+  { to: "/care", label: "الرعاية", icon: Building2 },
   { to: "/about", label: "عن التطبيق", icon: Info },
 ] as const;
 
