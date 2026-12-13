@@ -82,9 +82,9 @@ function HomePage() {
               className="relative"
             >
               <img
-                src="/logo-premium.png"
+                src="/dawak-logo.png"
                 alt="دواك Dawak"
-                className="h-48 w-48 md:h-56 md:w-56 object-contain drop-shadow-[0_20px_60px_hsl(162,72%,40%,0.45)]"
+                className="brand-drift h-52 w-64 md:h-64 md:w-80 object-contain drop-shadow-[0_18px_42px_hsl(158,55%,35%,0.22)]"
               />
             </motion.div>
           </motion.div>

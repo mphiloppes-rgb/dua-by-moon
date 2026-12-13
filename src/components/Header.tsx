@@ -17,9 +17,9 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src="/logo-premium.png"
+            src="/dawak-icon.png"
             alt="دواك Dawak"
-            className="h-10 w-10 object-contain drop-shadow-[0_2px_8px_hsl(162,72%,40%,0.5)]"
+            className="h-11 w-11 rounded-2xl object-cover shadow-medical"
           />
           <span className="text-lg font-bold text-white tracking-tight">
             دواك

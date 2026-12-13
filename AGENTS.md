@@ -1,0 +1,1 @@
+- Keep brand fonts, logo, splash media, and install icons as locally served public assets so the PWA remains self-contained and avoids remote font dependencies.

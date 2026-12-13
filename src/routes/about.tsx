@@ -44,7 +44,7 @@ function AboutPage() {
       <motion.div variants={fadeUp} className="mb-8 text-center">
         <div className="animate-glow-breathe inline-block mb-4">
           <img
-            src="/logo-transparent.png"
+            src="/dawak-logo.png"
             alt="دواك Dawak"
             className="mx-auto h-28 w-28 object-contain"
           />
