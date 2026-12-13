@@ -177,7 +177,7 @@
     background-image: var(--gradient-mesh);
     background-attachment: fixed;
     color: var(--color-foreground);
-    font-family: Arial, Tahoma, sans-serif;
+    font-family: 'Kasem', 'Graphic School', Arial, Tahoma, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -319,7 +319,7 @@
 @layer base {
   body { background-image: radial-gradient(ellipse at 8% 4%, hsl(158 62% 80% / .28), transparent 34%), radial-gradient(ellipse at 96% 18%, hsl(204 75% 82% / .25), transparent 32%), linear-gradient(180deg, hsl(204 28% 98%), hsl(204 24% 95%)); }
   .dark body { background-image: radial-gradient(ellipse at 8% 4%, hsl(158 62% 35% / .16), transparent 34%), radial-gradient(ellipse at 96% 18%, hsl(204 75% 35% / .16), transparent 32%); }
-  h1, h2, h3 { font-family: 'Kasem', Arial, sans-serif; letter-spacing: -.025em; }
+  h1, h2, h3 { font-family: 'Kasem', 'Graphic School', Arial, sans-serif; letter-spacing: -.025em; }
 }
 .glass, .glass-strong { border-color: hsl(204 48% 72% / .32); box-shadow: 0 16px 45px hsl(205 45% 28% / .08), inset 0 1px hsl(0 0% 100% / .75); }
 .glass-bottom-nav { border-color: hsl(204 48% 72% / .4); box-shadow: 0 12px 40px hsl(205 45% 28% / .16), inset 0 1px hsl(0 0% 100% / .8); }

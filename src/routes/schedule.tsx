@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AlarmClock, Bell, BellRing, Check, Clock3, Download, Pause, Play, Plus, Trash2, Volume2 } from "lucide-react";
 
-type Dose = { id: string; medicine: string; time: string; meal: string; enabled: boolean };
+type Dose = { id: string; medicine: string; time: string; meal: string; enabled: boolean; takenOn?: string };
 const KEY = "dawak-dose-schedule";
 const initialDoses: Dose[] = [];
 
@@ -27,6 +27,12 @@ function SchedulePage() {
   const [notice, setNotice] = useState("");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [loaded, setLoaded] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(clock);
+  }, []);
 
   useEffect(() => {
     try {
@@ -90,6 +96,13 @@ function SchedulePage() {
     const utterance = new SpeechSynthesisUtterance(`${name ? `يا ${name}، ` : ""}خد بالك، ده ميعاد الدواء`);
     utterance.lang = "ar-EG"; utterance.rate = 0.88; window.speechSynthesis.speak(utterance);
   };
+  const todayKey = now.toLocaleDateString("en-CA");
+  const missed = doses.filter((dose) => {
+    if (!dose.enabled || dose.takenOn === todayKey) return false;
+    const [hour, minute] = dose.time.split(":").map(Number);
+    const due = new Date(now); due.setHours(hour ?? 0, minute ?? 0, 0, 0);
+    return now.getTime() - due.getTime() >= 15 * 60000;
+  });
 
   return <div className="mx-auto max-w-2xl px-4 py-6" dir="rtl">
     <header className="mb-6 rounded-[2rem] gradient-primary p-6 text-primary-foreground shadow-premium">
@@ -98,6 +111,18 @@ function SchedulePage() {
     </header>
 
     {notice && <div role="status" className="mb-4 rounded-2xl border border-primary/20 bg-primary/10 p-4 text-sm font-bold text-foreground">{notice}<button className="ms-3 text-primary underline" onClick={() => setNotice("")}>حسناً</button></div>}
+
+    {missed.length > 0 && <section className="mb-5 rounded-3xl border border-destructive/25 bg-destructive/5 p-5 shadow-card" aria-live="polite">
+      <h2 className="flex items-center gap-2 text-lg font-extrabold text-destructive"><BellRing className="h-5 w-5"/>جرعات فات موعدها</h2>
+      <p className="mt-1 text-sm text-muted-foreground">لو لم تأخذ الجرعة، اتبع تعليمات طبيبك أو الصيدلي؛ لا تضاعف الجرعة لتعويضها.</p>
+      <div className="mt-3 space-y-3">{missed.map((dose) => <article key={dose.id} className="rounded-2xl bg-background/70 p-4">
+        <p className="font-extrabold">{dose.medicine}<span className="ms-2 text-xs font-medium text-muted-foreground">موعدها {dose.time}</span></p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button onClick={() => setDoses((items) => items.map((item) => item.id === dose.id ? { ...item, takenOn: todayKey } : item))} className="rounded-xl bg-primary/10 px-3 py-2 text-sm font-bold text-primary">تم أخذها</button>
+          <button onClick={() => { const [h, m] = dose.time.split(":").map(Number); const next = new Date(now); next.setHours(h ?? 0, m ?? 0, 0, 0); next.setMinutes(next.getMinutes() + 15); setDoses((items) => items.map((item) => item.id === dose.id ? { ...item, time: `${String(next.getHours()).padStart(2, "0")}:${String(next.getMinutes()).padStart(2, "0")}`, takenOn: undefined } : item)); setNotice(`تم تأجيل ${dose.medicine} ١٥ دقيقة في جدول اليوم.`); }} className="rounded-xl glass px-3 py-2 text-sm font-bold">تأجيل ١٥ دقيقة</button>
+        </div>
+      </article>)}</div>
+    </section>}
 
     <section className="mb-5 rounded-3xl glass-strong p-5 shadow-card">
       <h2 className="mb-4 text-lg font-extrabold">إضافة دواء للجدول</h2>

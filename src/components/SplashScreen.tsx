@@ -5,7 +5,7 @@ export function SplashScreen() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShow(false), 3000);
+    const timer = setTimeout(() => setShow(false), 1400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -53,7 +53,7 @@ export function SplashScreen() {
               className="splash-pulse relative z-10"
             >
               <img
-                src="/logo-transparent.png"
+                src="/dawak-logo.png"
                 alt="دواك Dawak"
                 className="h-40 w-64 object-contain drop-shadow-[0_12px_30px_hsl(158,48%,40%,0.22)]"
               />
