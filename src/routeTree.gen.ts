@@ -15,10 +15,16 @@ import { Route as CareRouteImport } from './routes/care'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as DrugDrugIdRouteImport } from './routes/drug.$drugId'
+import { Route as TextEditTestRouteImport } from './routes/text-edit-test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TextEditTestRoute = TextEditTestRouteImport.update({
+  id: '/text-edit-test',
+  path: '/text-edit-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof FavoritesRoute
   '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,15 +79,16 @@ export interface FileRoutesById {
   '/favorites': typeof FavoritesRoute
   '/schedule': typeof ScheduleRoute
   '/drug/$drugId': typeof DrugDrugIdRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/care' | '/favorites' | '/schedule' | '/drug/$drugId'
+    '/' | '/about' | '/care' | '/favorites' | '/schedule' | '/drug/$drugId' | '/text-edit-test'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/care' | '/favorites' | '/schedule' | '/drug/$drugId'
+  to: '/' | '/about' | '/care' | '/favorites' | '/schedule' | '/drug/$drugId' | '/text-edit-test'
   id:
-    | '__root__'
+    | '__root__' | '/text-edit-test'
     | '/'
     | '/about'
     | '/care'
@@ -95,6 +104,7 @@ export interface RootRouteChildren {
   FavoritesRoute: typeof FavoritesRoute
   ScheduleRoute: typeof ScheduleRoute
   DrugDrugIdRoute: typeof DrugDrugIdRoute
+  TextEditTestRoute: typeof TextEditTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrugDrugIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/text-edit-test': {
+      id: '/text-edit-test'
+      path: '/text-edit-test'
+      fullPath: '/text-edit-test'
+      preLoaderRoute: typeof TextEditTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -151,6 +168,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritesRoute: FavoritesRoute,
   ScheduleRoute: ScheduleRoute,
   DrugDrugIdRoute: DrugDrugIdRoute,
+  TextEditTestRoute: TextEditTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
