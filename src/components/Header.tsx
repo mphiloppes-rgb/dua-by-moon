@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Search, Heart, Info, Sun, Moon, AlarmClock } from "lucide-react";
+import { Search, Heart, Info, Sun, Moon, AlarmClock, Building2 } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 export function Header() {
@@ -10,6 +10,7 @@ export function Header() {
     { to: "/", label: "البحث", icon: Search },
     { to: "/favorites", label: "المفضلة", icon: Heart },
     { to: "/schedule", label: "جرعاتي", icon: AlarmClock },
+    { to: "/care", label: "الرعاية", icon: Building2 },
     { to: "/about", label: "عن التطبيق", icon: Info },
   ] as const;
 
@@ -22,7 +23,7 @@ export function Header() {
             alt="دواك Dawak"
             className="h-11 w-11 rounded-2xl object-cover shadow-medical"
           />
-          <span className="text-lg font-bold text-white tracking-tight">
+          <span className="text-lg font-bold text-primary-foreground tracking-tight">
             دواك
           </span>
         </Link>
@@ -37,8 +38,8 @@ export function Header() {
                 to={link.to}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                   active
-                    ? "bg-white/20 text-white backdrop-blur-sm"
-                    : "text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-primary-foreground/20 text-primary-foreground backdrop-blur-sm"
+                    : "text-primary-foreground/75 hover:bg-primary-foreground/10 hover:text-primary-foreground"
                 }`}
               >
                 <link.icon className="h-4 w-4" />
@@ -48,7 +49,7 @@ export function Header() {
           })}
           <button
             onClick={toggleTheme}
-            className="mr-2 flex h-9 w-9 items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white transition-all duration-300"
+            className="mr-2 flex h-9 w-9 items-center justify-center rounded-xl text-primary-foreground/75 hover:bg-primary-foreground/10 hover:text-primary-foreground transition-all duration-300"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
