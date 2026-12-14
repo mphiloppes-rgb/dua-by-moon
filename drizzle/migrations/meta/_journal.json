@@ -8,6 +8,13 @@
       "when": 1797195300678,
       "tag": "0000_create_user_dose_schedules",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797281939916,
+      "tag": "0001_create_site_texts",
+      "breakpoints": true
     }
   ]
 }
